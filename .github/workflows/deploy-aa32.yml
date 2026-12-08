@@ -1,5 +1,5 @@
 
-name: Publicar portafolio y AA3.2
+name: Publicar portafolio y proyectos Three.js
 
 on:
   push:
@@ -19,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -28,21 +29,62 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar dependencias
-        working-directory: TEMA 3/AA3.2-Escena
-        run: npm install
+      - name: Construir todos los proyectos Three.js
+        env:
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -e
+          shopt -s nullglob
 
-      - name: Construir AA3.2
-        working-directory: TEMA 3/AA3.2-Escena
-        run: npm run build -- --base="/${{ github.event.repository.name }}/TEMA%203/AA3.2-Escena/"
+          encontrados=false
+
+          for project_dir in "TEMA 3"/*/; do
+            if [ -f "${project_dir}package.json" ]; then
+              encontrados=true
+              project_name=$(basename "$project_dir")
+
+              echo "Construyendo: $project_name"
+
+              (
+                cd "$project_dir"
+                npm install
+                npm run build -- --base="/${REPOSITORY_NAME}/TEMA%203/${project_name}/"
+              )
+            fi
+          done
+
+          if [ "$encontrados" = false ]; then
+            echo "No se encontraron proyectos con package.json"
+            exit 1
+          fi
 
       - name: Preparar sitio completo
+        env:
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
         run: |
           mkdir -p _site
-          rsync -av --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='dist' --exclude='_site' ./ _site/
-          rm -rf "_site/TEMA 3/AA3.2-Escena"
-          mkdir -p "_site/TEMA 3/AA3.2-Escena"
-          cp -R "TEMA 3/AA3.2-Escena/dist/." "_site/TEMA 3/AA3.2-Escena/"
+
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='dist' \
+            --exclude='_site' \
+            ./ _site/
+
+          for project_dir in "TEMA 3"/*/; do
+            if [ -f "${project_dir}package.json" ] && [ -d "${project_dir}dist" ]; then
+              project_name=$(basename "$project_dir")
+
+              echo "Publicando: $project_name"
+
+              rm -rf "_site/TEMA 3/$project_name"
+              mkdir -p "_site/TEMA 3/$project_name"
+
+              cp -R "${project_dir}dist/." "_site/TEMA 3/$project_name/"
+            fi
+          done
+
           touch _site/.nojekyll
 
       - name: Preparar publicación
@@ -54,8 +96,10 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
     needs: build
+
     steps:
       - name: Publicar en GitHub Pages
         id: deployment
