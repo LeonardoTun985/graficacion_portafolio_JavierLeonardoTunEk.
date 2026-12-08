@@ -1,5 +1,5 @@
 
-name: Publicar AA3.2 Escena
+name: Publicar portafolio y AA3.2
 
 on:
   push:
@@ -32,14 +32,23 @@ jobs:
         working-directory: TEMA 3/AA3.2-Escena
         run: npm install
 
-      - name: Construir proyecto
+      - name: Construir AA3.2
         working-directory: TEMA 3/AA3.2-Escena
-        run: npm run build -- --base="/${{ github.event.repository.name }}/"
+        run: npm run build -- --base="/${{ github.event.repository.name }}/TEMA%203/AA3.2-Escena/"
+
+      - name: Preparar sitio completo
+        run: |
+          mkdir -p _site
+          rsync -av --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='dist' --exclude='_site' ./ _site/
+          rm -rf "_site/TEMA 3/AA3.2-Escena"
+          mkdir -p "_site/TEMA 3/AA3.2-Escena"
+          cp -R "TEMA 3/AA3.2-Escena/dist/." "_site/TEMA 3/AA3.2-Escena/"
+          touch _site/.nojekyll
 
       - name: Preparar publicación
         uses: actions/upload-pages-artifact@v3
         with:
-          path: TEMA 3/AA3.2-Escena/dist
+          path: _site
 
   deploy:
     environment:
@@ -51,3 +60,4 @@ jobs:
       - name: Publicar en GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
