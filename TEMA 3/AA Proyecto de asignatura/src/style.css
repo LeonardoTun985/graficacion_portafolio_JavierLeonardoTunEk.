@@ -1,4 +1,5 @@
 
+
 * {
   margin: 0;
   padding: 0;
@@ -13,6 +14,11 @@ body {
   font-family: 'Segoe UI', Arial, sans-serif;
   background: #111a1b;
   color: #f5ead4;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
 }
 
 #escena {
@@ -39,16 +45,12 @@ body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
-
   width: min(90%, 700px);
   padding: 15px 28px;
-
   text-align: center;
-
   background: rgba(18, 29, 27, 0.88);
   border: 1px solid rgba(205, 169, 103, 0.5);
   border-radius: 12px;
-
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(12px);
 }
@@ -105,14 +107,11 @@ body {
   left: 22px;
   bottom: 22px;
   z-index: 10;
-
   width: 245px;
   padding: 18px;
-
   background: rgba(18, 29, 27, 0.88);
   border: 1px solid rgba(205, 169, 103, 0.4);
   border-radius: 12px;
-
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(10px);
 }
@@ -141,25 +140,19 @@ body {
 
 #mensaje-interaccion {
   display: none;
-
   position: fixed;
   bottom: 45px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 15;
-
   padding: 15px 25px;
-
   color: #fff5df;
   background: rgba(25, 40, 33, 0.94);
-
   border: 1px solid #c49a45;
   border-radius: 9px;
-
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.5px;
-
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(10px);
 }
@@ -170,20 +163,16 @@ body {
 
 .panel-info {
   display: none;
-
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 30;
-
   width: min(90%, 540px);
   padding: 35px;
-
   background: rgba(20, 31, 27, 0.97);
   border: 1px solid #c49a45;
   border-radius: 16px;
-
   box-shadow: 0 15px 60px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(15px);
 }
@@ -211,19 +200,14 @@ body {
 
 #cerrar-info {
   display: block;
-
   margin-top: 25px;
   padding: 12px 25px;
-
   color: #18211b;
   background: #d7b36c;
-
   border: none;
   border-radius: 7px;
-
   font-size: 14px;
   font-weight: bold;
-
   cursor: pointer;
   transition: 0.25s;
 }
@@ -242,11 +226,9 @@ body {
   bottom: 12px;
   right: 20px;
   z-index: 10;
-
   color: rgba(255, 244, 220, 0.8);
   font-size: 11px;
   letter-spacing: 1px;
-
   text-shadow: 0 2px 5px #000;
 }
 
