@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import './style.css';
 
-
 // ESCENA
+
 
 const contenedor = document.querySelector('#escena');
 
@@ -43,6 +43,7 @@ contenedor.appendChild(renderizador.domElement);
 const controles = new PointerLockControls(camara, renderizador.domElement);
 
 // ILUMINACIÓN
+
 
 const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.7);
 escena.add(luzAmbiente);
@@ -133,6 +134,7 @@ grupoSol.add(halo);
 escena.add(grupoSol);
 
 // TEXTURAS
+
 
 function crearTextura(tipo) {
   const canvas = document.createElement('canvas');
@@ -246,6 +248,7 @@ const texturaMadera = crearTextura('madera');
 
 // MATERIALES
 
+
 const materialPiedra = new THREE.MeshStandardMaterial({
   map: texturaPiedra,
   bumpMap: crearMapaRelieve(texturaPiedra),
@@ -293,6 +296,7 @@ const materialHojaClara = new THREE.MeshStandardMaterial({
 
 // SUELO Y DECORACIÓN
 
+
 texturaTierra.repeat.set(12, 12);
 texturaPiedra.repeat.set(2, 2);
 
@@ -335,7 +339,6 @@ for (let i = 0; i < 650; i++) {
 hierbaInstanciada.receiveShadow = true;
 escena.add(hierbaInstanciada);
 
-
 for (let i = 0; i < 45; i++) {
   const roca = new THREE.Mesh(
     new THREE.DodecahedronGeometry(
@@ -369,6 +372,7 @@ for (let i = 0; i < 45; i++) {
 }
 
 // ANTORCHAS
+
 
 const llamas = [];
 
@@ -431,6 +435,7 @@ crearAntorcha(23, -7);
 crearAntorcha(0, -35);
 
 // ÁRBOLES
+
 
 const materialTronco = new THREE.MeshStandardMaterial({
   color: 0x60402a,
@@ -499,6 +504,7 @@ for (const [x, z, escala] of posicionesArboles) {
 }
 
 // PIRÁMIDE Y TEMPLO
+
 
 function crearNivelPiramide(ancho, alto, profundidad, y) {
   const nivel = new THREE.Mesh(
@@ -746,12 +752,7 @@ ctxPlaca.font = '42px Arial';
 let posicionTextoY = 390;
 
 for (const dato of datosAcademicos) {
-  ctxPlaca.fillText(
-    dato,
-    190,
-    posicionTextoY
-  );
-
+  ctxPlaca.fillText(dato, 190, posicionTextoY);
   posicionTextoY += 96;
 }
 
@@ -765,13 +766,11 @@ ctxPlaca.fillText(
   970
 );
 
-// Convertir el canvas en textura
 const texturaPlaca = new THREE.CanvasTexture(canvasPlaca);
 texturaPlaca.colorSpace = THREE.SRGBColorSpace;
 texturaPlaca.anisotropy =
   renderizador.capabilities.getMaxAnisotropy();
 
-// Superficie donde se muestra el texto
 const superficiePlaca = new THREE.Mesh(
   new THREE.PlaneGeometry(4.85, 2.0),
   new THREE.MeshBasicMaterial({
@@ -783,15 +782,15 @@ const superficiePlaca = new THREE.Mesh(
 superficiePlaca.position.set(0, 0, 0.105);
 placaAcademica.add(superficiePlaca);
 
-// Colocar la placa en la pared trasera del templo
 placaAcademica.position.set(0, 8.2, -2.55);
-
 templo.add(placaAcademica);
 
 
 // LOGOS
 
+
 const cargadorLogos = new THREE.TextureLoader();
+const rutaBase = import.meta.env.BASE_URL;
 
 function crearLogoTemplo(x, ruta) {
   const marco = new THREE.Mesh(
@@ -817,7 +816,7 @@ function crearLogoTemplo(x, ruta) {
   templo.add(superficieLogo);
 
   cargadorLogos.load(
-    ruta,
+    `${rutaBase}${ruta}`,
     (textura) => {
       textura.colorSpace = THREE.SRGBColorSpace;
       materialLogo.map = textura;
@@ -825,18 +824,18 @@ function crearLogoTemplo(x, ruta) {
     },
     undefined,
     () => {
-      console.warn('No se pudo cargar el logotipo:', ruta);
+      console.warn('No se pudo cargar el logotipo:', `${rutaBase}${ruta}`);
     }
   );
 }
 
-crearLogoTemplo(-2.25, '/logos/logo1.jpeg');
-crearLogoTemplo(2.25, '/logos/logo2.jpeg');
+crearLogoTemplo(-2.25, 'logos/logo1.jpeg');
+crearLogoTemplo(2.25, 'logos/logo2.jpeg');
 
 escena.add(templo);
 
-
 // ESCALERAS
+
 
 for (let i = 0; i < 12; i++) {
   const escalon = new THREE.Mesh(
@@ -863,6 +862,7 @@ for (let i = 0; i < 4; i++) {
 
 // INTERACCIÓN CON ARTEFACTOS
 
+
 const raycaster = new THREE.Raycaster();
 
 const mensajeInteraccion = document.querySelector(
@@ -887,8 +887,6 @@ if (
 }
 
 let fichaAbierta = false;
-
-// MINI ALTARES Y ARTEFACTOS
 
 const objetosInteractivos = [];
 
@@ -947,6 +945,7 @@ cerrarInfo.addEventListener('click', () => {
   fichaAbierta = false;
 });
 
+
 // CLIC SOBRE LOS ARTEFACTOS
 
 renderizador.domElement.addEventListener('click', () => {
@@ -984,6 +983,7 @@ renderizador.domElement.addEventListener('click', () => {
     }
   }
 });
+
 
 // CREAR ESTACIONES
 
@@ -1192,8 +1192,8 @@ function crearEstacion(x, z, numero, titulo, descripcion) {
   escena.add(estacion);
 }
 
-
 // ESTACIONES DEL MUSEO
+
 
 crearEstacion(
   -23,
@@ -1219,7 +1219,9 @@ crearEstacion(
   'Los mayas realizaron observaciones astronómicas precisas. Desarrollaron calendarios y sistemas matemáticos que les permitieron estudiar los movimientos del Sol, la Luna y otros cuerpos celestes.'
 );
 
+
 // MINI MONUMENTOS MAYAS
+
 
 const materialEstela = new THREE.MeshStandardMaterial({
   color: 0x817763,
@@ -1295,7 +1297,6 @@ crearEstela(12, -12, -0.2);
 crearEstela(-37, 12, 0.4);
 crearEstela(37, 12, -0.4);
 
-
 function crearAltar(x, z) {
   const altar = new THREE.Group();
 
@@ -1333,7 +1334,9 @@ crearAltar(-12, 12);
 crearAltar(12, 12);
 crearAltar(0, -43);
 
-// COLISIONES 
+
+// COLISIONES
+
 
 const obstaculos = [
   { x: -23, z: 0, mitad: 5.25, tipo: 'cuadrado' },
@@ -1426,6 +1429,7 @@ function hayColision(x, z) {
 }
 
 // MOVIMIENTO DEL JUGADOR
+
 
 const teclas = {
   w: false,
@@ -1543,7 +1547,9 @@ function moverJugador(delta) {
   }
 }
 
+
 // ANIMACIÓN
+
 
 const reloj = new THREE.Clock();
 
@@ -1581,7 +1587,10 @@ function animar() {
 
 animar();
 
+
 // AJUSTE DE VENTANA
+
+
 window.addEventListener('resize', () => {
   camara.aspect = window.innerWidth / window.innerHeight;
   camara.updateProjectionMatrix();
